@@ -1,5 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 const images = [
   { src: '/images/z900/studio-rf.jpg', alt: '2027 Z900 — Ebony / Metallic Carbon Gray (Front 3/4)', tall: true },
@@ -142,17 +144,17 @@ const ImageGallery = () => {
         {/* Section header */}
         <div className="section-head">
           <div>
-            <div className="section-tag">
+            <Reveal className="section-tag" delay={0}>
               <span className="tag-index">04</span> Gallery
-            </div>
-            <h2 className="section-title">
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               VISUAL <span className="gradient-text">STORIES</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             Twelve official frames of the 2027 Z900 — studio angles in Ebony / Metallic Carbon Gray,
             action leans, and close-up Sugomi details.
-          </p>
+          </Reveal>
         </div>
 
         {/* Photo grid: 4:3 frames, first one widens into a 2×2 hero block */}

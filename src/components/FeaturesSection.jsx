@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 import {
   HiLightBulb, HiChip, HiShieldCheck, HiAdjustments,
   HiCog, HiDesktopComputer, HiSwitchVertical,
@@ -242,32 +244,6 @@ const FeatureCard = ({ feature, index }) => {
 };
 
 const FeaturesSection = () => {
-  const titleRef = useRef(null);
-
-  useEffect(() => {
-    const el = titleRef.current;
-    if (!el) return undefined;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 80%',
-          },
-        }
-      );
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section id="features" className="relative section-shell overflow-hidden bg-bg">
       {/* Diagonal accent stripes */}
@@ -275,19 +251,19 @@ const FeaturesSection = () => {
 
       <div className="container-x relative">
         {/* Header — 03 / Technology */}
-        <div ref={titleRef} className="section-head">
+        <div className="section-head">
           <div>
-            <div className="section-tag">
+            <Reveal className="section-tag" delay={0}>
               <span className="tag-index">03</span> Technology
-            </div>
-            <h2 className="section-title">
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               ENGINEERED TO <span className="gradient-text">DOMINATE</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             2027 Sugomi engineering — refined styling, metal accents, IMU-assisted electronics,
             5” TFT connectivity, and radial-mount braking.
-          </p>
+          </Reveal>
         </div>
 
         {/* Features grid */}

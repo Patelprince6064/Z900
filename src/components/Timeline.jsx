@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, motion } from 'framer-motion';
 import { HiChevronLeft, HiChevronRight } from 'react-icons/hi';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +19,6 @@ const timelineEvents = [
 
 const Timeline = () => {
   const sectionRef = useRef(null);
-  const panelRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -39,15 +41,6 @@ const Timeline = () => {
     }, sectionRef);
     return () => ctx.revert();
   }, []);
-
-  useEffect(() => {
-    if (!panelRef.current) return;
-    gsap.fromTo(
-      panelRef.current,
-      { opacity: 0.35, y: 16 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }
-    );
-  }, [activeIndex]);
 
   const active = timelineEvents[activeIndex];
   const progress = ((activeIndex + 0.5) / timelineEvents.length) * 100;
@@ -73,71 +66,80 @@ const Timeline = () => {
         {/* Header */}
         <div className="section-head">
           <div>
-            <div className="section-tag"><span className="tag-index">06</span> Heritage</div>
-            <h2 className="section-title">
+            <Reveal className="section-tag" delay={0}>
+              <span className="tag-index">06</span> Heritage
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               A LEGACY OF <span className="gradient-text">POWER</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             From the 1972 Z1 — the King of the Road — to today&apos;s 948cc Z900, every
             generation of the Z line has pushed the naked streetbike forward.
-          </p>
+          </Reveal>
         </div>
 
         {/* Active milestone panel (desktop) */}
-        <div
-          ref={panelRef}
-          className="panel hidden md:grid md:grid-cols-2 overflow-hidden"
-        >
+        <div className="panel hidden md:grid md:grid-cols-2 overflow-hidden">
           <div
             className="flex flex-col justify-center"
             style={{ padding: 'clamp(1.75rem, 3vw, 3rem)' }}
           >
-            <div
-              className="flex items-center justify-between"
-              style={{ gap: '1.5rem', marginBottom: '1.25rem' }}
-            >
-              <span
-                className="tech-label"
-                style={{ color: 'rgba(255,255,255,0.34)' }}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
-                Milestone {String(activeIndex + 1).padStart(2, '0')} / {String(timelineEvents.length).padStart(2, '0')}
-              </span>
-              <span
-                aria-hidden="true"
-                style={{ display: 'block', width: '2.5rem', height: '1px', background: 'rgba(120,190,32,0.5)', flexShrink: 0 }}
-              />
-            </div>
+                <div
+                  className="flex items-center justify-between"
+                  style={{ gap: '1.5rem', marginBottom: '1.25rem' }}
+                >
+                  <span
+                    className="tech-label"
+                    style={{ color: 'rgba(255,255,255,0.34)' }}
+                  >
+                    Milestone {String(activeIndex + 1).padStart(2, '0')} / {String(timelineEvents.length).padStart(2, '0')}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    style={{ display: 'block', width: '2.5rem', height: '1px', background: 'rgba(120,190,32,0.5)', flexShrink: 0 }}
+                  />
+                </div>
 
-            <div
-              className="font-display gradient-text"
-              style={{
-                fontSize: 'clamp(3.25rem, 7vw, 5.5rem)',
-                lineHeight: 0.9,
-                letterSpacing: '0.02em',
-                fontVariantNumeric: 'tabular-nums',
-              }}
-            >
-              {active.year}
-            </div>
+                <div
+                  className="font-display gradient-text"
+                  style={{
+                    fontSize: 'clamp(3.25rem, 7vw, 5.5rem)',
+                    lineHeight: 0.9,
+                    letterSpacing: '0.02em',
+                    fontVariantNumeric: 'tabular-nums',
+                  }}
+                >
+                  {active.year}
+                </div>
 
-            <h3
-              className="font-display"
-              style={{
-                fontSize: 'clamp(1.6rem, 2.6vw, 2.4rem)',
-                lineHeight: 1,
-                letterSpacing: '0.03em',
-                textTransform: 'uppercase',
-                color: '#F4F5F2',
-                marginTop: '0.85rem',
-              }}
-            >
-              {active.title}
-            </h3>
+                <h3
+                  className="font-display"
+                  style={{
+                    fontSize: 'clamp(1.6rem, 2.6vw, 2.4rem)',
+                    lineHeight: 1,
+                    letterSpacing: '0.03em',
+                    textTransform: 'uppercase',
+                    color: '#F4F5F2',
+                    marginTop: '0.85rem',
+                  }}
+                >
+                  {active.title}
+                </h3>
 
-            <p className="body-copy" style={{ marginTop: '1rem' }}>
-              {active.desc}
-            </p>
+                <p className="body-copy" style={{ marginTop: '1rem' }}>
+                  {active.desc}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div

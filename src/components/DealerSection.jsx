@@ -10,6 +10,8 @@ import {
   HiStar,
   HiArrowRight,
 } from 'react-icons/hi';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -237,15 +239,17 @@ const DealerSection = () => {
         {/* Header */}
         <div className="section-head">
           <div>
-            <div className="section-tag"><span className="tag-index">08</span> Dealers</div>
-            <h2 className="section-title">
+            <Reveal className="section-tag" delay={0}>
+              <span className="tag-index">08</span> Dealers
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               FIND YOUR <span className="gradient-text">DEALER</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             Locate your nearest Kawasaki showroom, then request a test ride — every
             booking is confirmed personally by the dealer within one working day.
-          </p>
+          </Reveal>
         </div>
 
         <div

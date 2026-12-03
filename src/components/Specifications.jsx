@@ -14,6 +14,8 @@ import {
   HiGlobeAlt,
   HiDownload,
 } from 'react-icons/hi';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 const specs = [
   { label: 'Engine Type', value: '948 cm³ Liquid-Cooled Inline-4', icon: HiCog, highlight: false },
@@ -121,17 +123,17 @@ const Specifications = () => {
         {/* Header — 05 / Technical Data */}
         <div className="section-head">
           <div>
-            <div className="section-tag">
+            <Reveal className="section-tag" delay={0}>
               <span className="tag-index">05</span> Technical Data
-            </div>
-            <h2 className="section-title">
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               FULL <span className="gradient-text">SPECIFICATIONS</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             2027 Kawasaki Z900 India specification — ₹9,99,000* Ex-Showroom in Ebony / Metallic
             Carbon Gray (Standard, Single Seat).
-          </p>
+          </Reveal>
         </div>
 
         {/* Hero stat row */}

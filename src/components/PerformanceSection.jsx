@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 const stats = [
   { value: 124, suffix: 'PS', label: 'Max Power (91.0 kW)' },
@@ -86,17 +88,17 @@ const PerformanceSection = () => {
         {/* Header — 02 / Performance */}
         <div className="section-head">
           <div>
-            <div className="section-tag">
+            <Reveal className="section-tag" delay={0}>
               <span className="tag-index">02</span> Performance
-            </div>
-            <h2 className="section-title">
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               RAW NUMBERS. <span className="gradient-text">REAL POWER.</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             124 PS and 98.6 Nm from a 948cc In-Line Four with electronic throttle valves —
             quick-revving character and a strong mid-range hit that pulls cleanly to redline.
-          </p>
+          </Reveal>
         </div>
 
         {/* Stat grid */}

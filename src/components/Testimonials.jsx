@@ -6,6 +6,8 @@ import 'swiper/css/pagination';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HiChevronLeft, HiChevronRight } from 'react-icons/hi';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,15 +95,17 @@ const Testimonials = () => {
         {/* Header */}
         <div className="section-head">
           <div>
-            <div className="section-tag"><span className="tag-index">07</span> Riders</div>
-            <h2 className="section-title">
+            <Reveal className="section-tag" delay={0}>
+              <span className="tag-index">07</span> Riders
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               WHAT RIDERS <span className="gradient-text">SAY</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             Owners on what the Z900 is like to live with — the daily commute, the open
             highway and the occasional track day.
-          </p>
+          </Reveal>
         </div>
 
         {/* Swiper */}

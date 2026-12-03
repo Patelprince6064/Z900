@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import Reveal from './motion/Reveal';
+import SplitText from './motion/SplitText';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -282,17 +284,17 @@ const StoryScroll = () => {
       <div className="container-x" style={{ paddingTop: 'var(--section-y)', paddingBottom: '3rem' }}>
         <div className="section-head">
           <div>
-            <div className="section-tag">
+            <Reveal className="section-tag" delay={0}>
               <span className="tag-index">01</span> The Story
-            </div>
-            <h2 className="section-title">
+            </Reveal>
+            <SplitText as="h2" className="section-title" delay={0.1} stagger={0.06}>
               STORY OF <span className="gradient-text">A BEAST</span>
-            </h2>
+            </SplitText>
           </div>
-          <p className="section-lead">
+          <Reveal as="p" className="section-lead" delay={0.3}>
             The most evolved iteration of Sugomi — six chapters covering the 2027 Z900&apos;s
             948cc In-Line Four, sharp styling, and connected cockpit.
-          </p>
+          </Reveal>
         </div>
       </div>
 

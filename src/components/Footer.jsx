@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { HiArrowUp } from 'react-icons/hi';
+import Reveal from './motion/Reveal';
 import {
   FaInstagram, FaYoutube, FaTwitter, FaFacebook, FaLinkedin,
 } from 'react-icons/fa';
@@ -93,9 +94,9 @@ const Footer = () => {
                 </span>
               </span>
             </div>
-            <p className="body-copy mt-5 max-w-xs">
+            <Reveal as="p" className="body-copy mt-5 max-w-xs" delay={0.15}>
               The ultimate expression of Kawasaki's engineering philosophy — Raw, Pure, Aggressive.
-            </p>
+            </Reveal>
           </div>
 
           {/* Social */}
@@ -120,8 +121,8 @@ const Footer = () => {
 
         {/* Link columns */}
         <div className="grid grid-cols-2 gap-10 border-b border-white/10 py-14 md:grid-cols-4">
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
+          {Object.entries(footerLinks).map(([category, links], i) => (
+            <Reveal key={category} delay={i * 0.08} amount={0.4}>
               <h4 className="tech-label mb-5">{category}</h4>
               <ul className="flex flex-col gap-2.5">
                 {links.map((link) => (
@@ -135,7 +136,7 @@ const Footer = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
 

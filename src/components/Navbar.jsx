@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { motion } from 'framer-motion';
 import { HiMenuAlt4, HiX } from 'react-icons/hi';
 
 const navLinks = [
@@ -15,6 +16,7 @@ const Navbar = () => {
   const menuRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState(null);
 
   // Scroll state + entrance
   useEffect(() => {
@@ -34,6 +36,23 @@ const Navbar = () => {
       window.removeEventListener('scroll', handleScroll);
       ctx.revert();
     };
+  }, []);
+
+  // Scroll-spy — highlight the section currently under the upper viewport
+  useEffect(() => {
+    const hrefs = navLinks.map((link) => link.href);
+    const spy = () => {
+      const probe = window.innerHeight * 0.4;
+      let current = null;
+      for (const href of hrefs) {
+        const el = document.querySelector(href);
+        if (el && el.getBoundingClientRect().top <= probe) current = href;
+      }
+      setActiveHref(current);
+    };
+    spy();
+    window.addEventListener('scroll', spy, { passive: true });
+    return () => window.removeEventListener('scroll', spy);
   }, []);
 
   // Staggered mobile panel reveal + escape-to-close
@@ -82,12 +101,12 @@ const Navbar = () => {
           : 'border-b border-transparent bg-transparent py-5'
       }`}
     >
-      <div className="container-x flex items-center justify-between">
+      <div className="container-x grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* Logo lockup */}
         <a
           href="#hero"
           aria-label="Kawasaki Z900 — back to top"
-          className="group flex items-center gap-3"
+          className="group flex items-center gap-3 justify-self-start"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         >
           <span
@@ -107,41 +126,57 @@ const Navbar = () => {
           </span>
         </a>
 
-        {/* Desktop Nav */}
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="animated-underline font-tech text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-smoke transition-colors duration-300 hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Desktop Nav — dead-centered by the grid, lime bar slides between active links */}
+        <div className="hidden items-center gap-7 md:flex justify-self-center">
+          {navLinks.map((link) => {
+            const isActive = activeHref === link.href;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isActive ? 'true' : undefined}
+                className={`relative font-tech text-[0.66rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 ${
+                  isActive ? 'text-ink' : 'text-smoke hover:text-ink'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden="true"
+                    className="absolute -bottom-2.5 left-0 right-0 h-[2px]"
+                    style={{ background: 'linear-gradient(90deg, #B6FF3C, #78BE20)' }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </div>
 
-        {/* CTA */}
-        <div className="hidden items-center gap-4 md:flex">
+        {/* CTA + mobile menu button */}
+        <div className="flex items-center justify-end gap-4 col-start-3 md:col-start-auto">
           <a
             href="#dealers"
             onClick={(e) => handleNavClick(e, '#dealers')}
-            className="btn-primary py-2.5! px-5!"
+            className="btn-primary hidden py-[0.55rem]! px-[1.15rem]! text-[0.62rem]! md:inline-flex"
+            style={{ clipPath: 'polygon(9px 0%, 100% 0%, calc(100% - 9px) 100%, 0% 100%)' }}
           >
             Book Test Ride
           </a>
-        </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="-mr-2 p-2 text-ink md:hidden"
-          onClick={() => setMobileOpen((open) => !open)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-        >
-          {mobileOpen ? <HiX size={24} /> : <HiMenuAlt4 size={24} />}
-        </button>
+          {/* Mobile Menu Button */}
+          <button
+            className="-mr-2 p-2 text-ink md:hidden"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          >
+            {mobileOpen ? <HiX size={24} /> : <HiMenuAlt4 size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Nav — wide, blurred panel */}
